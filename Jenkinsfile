@@ -37,9 +37,10 @@ pipeline {
                         sudo apt update &&
                         sudo apt install nginx -y &&
                         sudo systemctl enable nginx &&
-                        sudo systemctl restart nginx &&
+                       
                         sudo rm -rf /var/www/html/* &&
                         sudo cp -r /home/ubuntu/ShopEase /var/www/html/ &&
+                         sudo systemctl restart nginx &&
                         sudo curl http://localhost:80/ShopEase
                         '
                     """
